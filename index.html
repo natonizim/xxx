@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Furkan Level Game</title>
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        font-family:Arial;
+        background:#111;
+        color:white;
+        overflow:hidden;
+        animation:bgGlow 3s infinite alternate;
+    }
+
+    @keyframes bgGlow{
+        from{background-color:#ff0099;}
+        to{background-color:#ff5edb;}
+    }
+
+    #char{
+        font-size:110px;
+        font-weight:900;
+        cursor:pointer;
+        user-select:none;
+        text-shadow:0 0 35px white;
+        transition:0.1s;
+    }
+
+    #char:active{
+        transform:scale(1.08);
+    }
+
+    #level{
+        font-size:30px;
+        margin-top:20px;
+    }
+
+    .effect{
+        position:absolute;
+        color:#fff;
+        font-weight:bold;
+        font-size:30px;
+        animation:boom 1s forwards;
+        text-shadow:0 0 20px yellow;
+    }
+
+    @keyframes boom{
+        from{opacity:1; transform:translateY(0);}
+        to{opacity:0; transform:translateY(-100px);}
+    }
+</style>
+</head>
+<body>
+
+<div id="char" onclick="clickChar()">Furkan</div>
+<div id="level">Level: 1</div>
+<audio id="sound" src="https://www.myinstants.com/media/sounds/quack.mp3"></audio>
+
+<script>
+let level=1;
+let nameStage="Furkan";      // İlk aşama
+let clickCount=0;
+
+function clickChar(){
+    document.getElementById("sound").play();
+
+    clickCount++;
+    level++;
+    document.getElementById("level").innerText="Level: "+level;
+
+    let fx=document.createElement("div");
+    fx.innerText="+1";
+    fx.className="effect";
+    fx.style.left=Math.random()*80+"vw";
+    fx.style.top=Math.random()*80+"vh";
+    document.body.appendChild(fx);
+    setTimeout(()=>fx.remove(),1000);
+
+    // Level geçişleri
+    if(nameStage==="Furkan" && level>=10){
+        document.getElementById("char").innerText="Çetin";
+        nameStage="Çetin";
+        clickCount=0;
+    }
+    else if(nameStage==="Çetin" && level>=30){  // 20 tıklama daha
+        document.getElementById("char").innerText="ALI BOSS";
+        nameStage="Boss";
+        clickCount=0;
+        document.getElementById("char").style.color="red";
+        document.getElementById("char").style.textShadow="0 0 30px red";
+    }
+    else if(nameStage==="Boss" && level>=70){  // Boss yenilme noktası
+        document.getElementById("char").innerText="TEBRIKLER! 🎉";
+        document.getElementById("char").style.color="lime";
+        document.getElementById("char").style.textShadow="0 0 40px lime";
+        document.getElementById("level").innerText="BOSS YENILDI! OYUN BITTI";
+    }
+}
+</script>
+
+</body>
+</html>
